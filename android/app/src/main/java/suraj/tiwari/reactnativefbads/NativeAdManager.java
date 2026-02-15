@@ -16,6 +16,7 @@ import com.facebook.react.bridge.UiThreadUtil;
 import com.facebook.react.bridge.WritableMap;
 import com.facebook.react.modules.core.RCTNativeAppEventEmitter;
 import com.facebook.react.module.annotations.ReactModule;
+import com.facebook.react.turbomodule.core.interfaces.TurboModule;
 import com.facebook.react.uimanager.IllegalViewOperationException;
 import com.facebook.react.uimanager.NativeViewHierarchyManager;
 import com.facebook.react.uimanager.UIBlock;
@@ -27,8 +28,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.Locale;
 
-@ReactModule(name = "CTKNativeAdManager")
-public class NativeAdManager extends ReactContextBaseJavaModule implements NativeAdsManager.Listener {
+@ReactModule(name = NativeAdManager.NAME)
+public class NativeAdManager extends ReactContextBaseJavaModule
+    implements NativeAdsManager.Listener, TurboModule {
+  public static final String NAME = "CTKNativeAdManager";
   /**
    * @{Map} with all registered fb ads managers
    **/
@@ -40,7 +43,7 @@ public class NativeAdManager extends ReactContextBaseJavaModule implements Nativ
 
   @Override
   public String getName() {
-    return "CTKNativeAdManager";
+    return NAME;
   }
 
   /**
@@ -179,7 +182,7 @@ public class NativeAdManager extends ReactContextBaseJavaModule implements Nativ
           Log.w("ClickableViews", Integer.toString(clickableViews.size()) );
 
           nativeAdView.registerViewsForInteraction(mediaView, adIconView, clickableViews);
-          promise.resolve(null);
+          promise.resolve(true);
         } catch (ClassCastException e) {
           promise.reject("E_CANNOT_CAST", e);
         } catch (IllegalViewOperationException e) {
